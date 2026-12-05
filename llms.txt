@@ -1,0 +1,31 @@
+# Hyperspace MC
+
+> Hyperspace MC is een eigen Minecraft-server met sci-fi-sfeer. De server opent op 19 december. Vanaf dan speel je er gratis met Minecraft Java Edition op de pc, op het adres play.hyperspacemc.com, met 40 plekken.
+
+- Naam: Hyperspace MC
+- Adres: play.hyperspacemc.com
+- Editie: alleen Minecraft Java Edition op de pc. Telefoon-, tablet- en consoleversies kunnen niet verbinden.
+- Prijs: gratis te spelen
+- Taal: Nederlands
+- Kanten: de Alliantie, het Dominion en Neutraal
+- Planeten: Zandor (woestijnplaneet met acht steden) en Torvessa (witte stad met hoge torens)
+- Verloop: op Zandor buit zoeken, binnen 40 minuten weg met een pendelschip, daarna verder op je eigen eiland in de ruimte
+- Discord: https://discord.gg/qyxqdhKduk
+- Website: https://hyperspacemc.com
+
+## Belangrijkste pagina's
+
+- [Voorpagina](https://hyperspacemc.com/): wat de server is, adres en hoe je instapt
+- [Spelen](https://hyperspacemc.com/spelen/): hoe het spel werkt
+- [Wereld](https://hyperspacemc.com/wereld/): de spawn, Zandor, je eiland en Torvessa
+- [Updates](https://hyperspacemc.com/updates/): wat er nieuw is, per datum
+- [Gevecht](https://hyperspacemc.com/gevecht/): gevechten, premies, de wereldbaas
+- [Leven](https://hyperspacemc.com/leven/): leven op Zandor, mijnen, kantines
+- [Beloningen](https://hyperspacemc.com/beloningen/): sleutels en capsules
+- [Hulp](https://hyperspacemc.com/help/): alle vragen en antwoorden
+- [Regels](https://hyperspacemc.com/regels/): de regels van de server en de Discord
+- [Wat komt er](https://hyperspacemc.com/wat-komt-er/): waar we nu aan bouwen
+
+## Community
+
+- [Discord](https://discord.gg/qyxqdhKduk): praten, vragen stellen, forum #vragen
