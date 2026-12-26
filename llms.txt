@@ -1,0 +1,38 @@
+# Hyperspace MC
+
+> Hyperspace MC is een Nederlandstalige Minecraft-server met sci-fi-sfeer en skyblock-eilanden. Je speelt er gratis met Minecraft Java Edition op de pc, op het adres play.hyperspacemc.com, met plek voor 120 spelers.
+
+- Naam: Hyperspace MC
+- Adres: play.hyperspacemc.com
+- Editie: alleen Minecraft Java Edition op de pc. Telefoon-, tablet- en consoleversies kunnen niet verbinden.
+- Prijs: gratis te spelen
+- Taal: Nederlands
+- Kanten: de Alliantie, het Dominion en Neutraal
+- Steden: Driftport (woestijnstad) en Torvessa (witte stad met hoge torens)
+- Verloop: in Driftport buit zoeken en de bankkluis kraken, en bouwen aan je eigen eiland in de ruimte
+- Discord: https://discord.gg/qyxqdhKduk
+- Website: https://hyperspacemc.com
+
+## Belangrijkste pagina's
+
+- [Voorpagina](https://hyperspacemc.com/): wat de server is, adres en hoe je instapt
+- [Spelen](https://hyperspacemc.com/spelen/): hoe het spel werkt
+- [Wereld](https://hyperspacemc.com/wereld/): de spawn, Driftport, je eiland en Torvessa
+- [Updates](https://hyperspacemc.com/updates/): wat er nieuw is, per datum
+- [Skyblock](https://hyperspacemc.com/skyblock/): je eiland op een schip, generator, gewassen, stroom en machines
+- [Extraction](https://hyperspacemc.com/extraction/): buit zoeken in twee steden, wat je kunt verliezen en hoe je wegkomt
+- [Voor Star Wars-fans](https://hyperspacemc.com/star-wars/): een eigen sci-fi-wereld, niet verbonden met Disney of Lucasfilm
+- [Gevecht](https://hyperspacemc.com/gevecht/): wapens en premies
+- [Leven](https://hyperspacemc.com/leven/): kantines, speeders, huizen en jagers
+- [Beloningen](https://hyperspacemc.com/beloningen/): sleutels en capsules
+- [Hoe join je](https://hyperspacemc.com/ip/): het adres en de stappen om binnen te komen
+- [Veelgestelde vragen](https://hyperspacemc.com/veelgestelde-vragen/): de meestgestelde vragen met korte antwoorden
+- [Hulp](https://hyperspacemc.com/help/): alle vragen en antwoorden
+- [Regels](https://hyperspacemc.com/regels/): de regels van de server en de Discord
+- [Privacy](https://hyperspacemc.com/privacy/): welke gegevens worden verwerkt
+- [Voorwaarden](https://hyperspacemc.com/voorwaarden/): gebruiksvoorwaarden en de winkel die nog niet open is
+- [Wat komt er](https://hyperspacemc.com/wat-komt-er/): waar we nu aan bouwen
+
+## Community
+
+- [Discord](https://discord.gg/qyxqdhKduk): praten, vragen stellen, forum #vragen
