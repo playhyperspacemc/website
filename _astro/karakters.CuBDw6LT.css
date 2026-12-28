@@ -1,0 +1,114 @@
+/* /karakters/ (r4, opzet B): het hele team in beeld, klik op een karakter. Eigen vormgeving; kleur = kant (Alliantie blauw, Dominion rood, Neutraal geel). */
+.karakters { overflow-x: clip; }
+.kar-kop { padding-top: 0; padding-bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px clamp(24px, 4vw, 64px); align-items: end; }
+.karakters .kruimel { padding-top: 84px; }
+.kar-kop h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); font-stretch: 70%; font-weight: 850; line-height: .92; max-width: none; }
+.kar-kop .blok__intro { grid-column: 1; font-size: 1.0625rem; max-width: 52ch; }
+.kar-keus { display: flex; flex-wrap: wrap; gap: 10px; grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+.kar-keus__a { --k: var(--alliantie); display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px; border: 1px solid color-mix(in oklab, var(--k) 55%, var(--lijn)); color: var(--k); font-size: 1.25rem; font-weight: 750; font-stretch: 80%; text-decoration: none; background: color-mix(in oklab, var(--k) 7%, var(--inkt)); }
+.kar-keus__a--d { --k: var(--dominion); } .kar-keus__a--n { --k: var(--neutraal); }
+.kar-keus__a span { font-size: .9375rem; font-weight: 500; color: var(--stof); }
+.kar-keus__a:hover { background: color-mix(in oklab, var(--k) 18%, var(--inkt)); }
+.kar-keus__a[aria-current=true] { background: var(--k); color: #0b0c0e; } .kar-keus__a[aria-current=true] span { color: #0b0c0e; }
+
+.team { --k: var(--alliantie); container-type: inline-size; position: relative; isolation: isolate; margin-top: clamp(10px, 1.6vw, 22px); padding: clamp(14px, 2vw, 24px) 0 0; }
+.team--d { --k: var(--dominion); } .team--n { --k: var(--neutraal); }
+html[data-kar-team] .team { display: none; }
+html[data-kar-team=alliantie] #team-alliantie, html[data-kar-team=dominion] #team-dominion, html[data-kar-team=neutraal] #team-neutraal { display: block; }
+.team::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  linear-gradient(0deg, color-mix(in oklab, var(--k) 24%, transparent) 0%, transparent 55%),
+  linear-gradient(180deg, #0b0c0e 0%, #0b0c0eab 22%, #0b0c0e8c 62%, #0b0c0e 100%),
+  var(--bg) center 35% / cover no-repeat; }
+.team--a { --bg: image-set(url(/beeld/held-torvessa-v3b-1920.avif) type("image/avif"), url(/beeld/held-torvessa-v3b-1920.webp) type("image/webp"), url(/beeld/held-torvessa-v3b-1920.jpg) type("image/jpeg")); }
+.team--d { --bg: image-set(url(/beeld/driftport-nacht-1920.avif) type("image/avif"), url(/beeld/driftport-nacht-1920.webp) type("image/webp"), url(/beeld/driftport-nacht-1920.jpg) type("image/jpeg")); }
+.team--n { --bg: image-set(url(/beeld/driftport-daken-nacht-1920.avif) type("image/avif"), url(/beeld/driftport-daken-nacht-1920.webp) type("image/webp"), url(/beeld/driftport-daken-nacht-1920.jpg) type("image/jpeg")); }
+/* telefoon: staand beeld, half zo zwaar en scherper dan de brede plaat (25-12, was de traagste plek van /karakters/) */
+@media (max-width: 700px) { .team--a { --bg: image-set(url(/beeld/held-torvessa-v3b-staand-780.avif) type("image/avif"), url(/beeld/held-torvessa-v3b-staand-780.webp) type("image/webp"), url(/beeld/held-torvessa-v3b-staand-780.jpg) type("image/jpeg")); } }
+.team__kop { max-width: var(--max); margin: 0 auto; padding: 0 var(--rand) 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
+.team__kop h2 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-stretch: 68%; color: var(--k); line-height: .95; }
+.team__kop p { color: #cfcabf; font-size: 1.0625rem; }
+
+/* het team: twee rijen op een vloer; de achterste rij staat half achter de voorste, tussen de koppen door */
+.podium { --fw: min(calc((min(100cqw, 1760px) - 2 * var(--rand)) / (var(--perrij) * .8)), 13rem, calc((100svh - 490px) / 2.3)); position: relative; max-width: 1760px; margin: 0 auto; padding: clamp(18px, 3vw, 40px) var(--rand) calc(var(--fw) * .22); }
+.rij { display: flex; justify-content: center; position: relative; }
+.rij--achter { z-index: 1; } .rij--voor { z-index: 2; }
+.rij--voor { margin-top: calc(var(--fw) * -.86); }
+.team--gelijk .rij--voor { transform: translateX(calc(var(--fw) * .5)); }
+.fig { --s: calc(var(--fw) * 2.5); position: relative; display: block; flex: 0 0 var(--fw); width: var(--fw); height: calc(var(--s) * .62); margin-inline: calc(var(--fw) * -.1); color: inherit; text-decoration: none; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent;
+  filter: brightness(.86); transition: transform .22s cubic-bezier(.2, .8, .2, 1), filter .22s; z-index: 1; }
+.rij--achter .fig { transform: scale(.9); filter: brightness(.8); }
+.rij--voor .fig { z-index: 2; }
+.fig__beeld { position: absolute; inset: 0; display: block; }
+/* het beeld staat op één grondlijn: voetlijn en lichaamsmidden uit rollen.json (voet 1014/1100, midden 884/1500, in beide maten gelijk) */
+.fig__beeld img { position: absolute; display: block; width: var(--s); max-width: none; height: auto; left: calc(50% - var(--s) * .5893); bottom: calc(var(--s) * -.0573); pointer-events: none; }
+.fig__naam { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fig:hover, .fig:focus-visible { filter: brightness(1.12); transform: translateY(-2%) scale(1.04); z-index: 4; }
+.rij--achter .fig:hover, .rij--achter .fig:focus-visible { transform: translateY(-2%) scale(.95); }
+.fig:focus-visible { outline: 3px solid #fff; outline-offset: -2px; background: color-mix(in oklab, var(--k) 22%, transparent); }
+.fig.is-gekozen { filter: brightness(1.1) drop-shadow(0 0 6px var(--k)) drop-shadow(0 0 26px color-mix(in oklab, var(--k) 80%, transparent)); transform: translateY(-5%) scale(1.14); z-index: 6; }
+.vloer { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--fw) * .46); z-index: 0; pointer-events: none; border-top: 1px solid color-mix(in oklab, var(--k) 55%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--k) 20%, #0b0c0e), #0b0c0e 90%), repeating-linear-gradient(90deg, color-mix(in oklab, var(--k) 20%, transparent) 0 1px, transparent 1px 6rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+
+/* het gekozen karakter: uitleg onder het team */
+.bal { position: sticky; bottom: 0; z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 14px clamp(24px, 4vw, 64px); align-items: center; padding: clamp(14px, 1.6vw, 22px) max(var(--rand), calc((100% - var(--max)) / 2 + var(--rand))); background: #0b0c0ef5; border-top: 4px solid var(--k); }
+.bal:empty { display: none; }
+.bal__portret { display: none; }
+.bal__kant { font-size: .9375rem; color: var(--stof); margin: 0 0 4px; }
+.rol__plaat img { display: block; width: 100%; height: auto; margin: -6px 0 6px; }
+.bal__naam { font-size: clamp(2rem, 3.4vw, 3rem); font-stretch: 68%; line-height: .95; color: var(--k); margin: 0 0 12px; }
+.rol__status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--stof); font-size: .9375rem; }
+.st { display: inline-block; padding: 4px 12px; border: 1px solid var(--k); color: var(--k); font-weight: 650; font-size: .9375rem; }
+.st--v { background: var(--k); color: #0b0c0e; }
+.st--k { border-color: var(--lijn); color: var(--stof); font-weight: 500; }
+.rol__held { color: #cfcabf; }
+.bal dl, .rol dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 14px 28px; }
+.bal dt, .rol dt { font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k); margin-bottom: 3px; font-weight: 650; }
+.bal dd, .rol dd { margin: 0; font-size: 1.125rem; line-height: 1.4; color: var(--been); }
+@media (prefers-reduced-motion: no-preference) { .bal > * { animation: bal-in .26s ease-out; } @keyframes bal-in { from { transform: translateY(8px); } } }
+
+/* zonder JavaScript: alle rollen als kaarten; met JavaScript is het selectiescherm er */
+.rollen { max-width: var(--max); margin: 0 auto; padding: 32px var(--rand) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 14px; }
+.rol { padding: 18px 20px; border: 1px solid color-mix(in oklab, var(--k) 34%, var(--lijn)); background: color-mix(in oklab, var(--k) 6%, var(--rook)); scroll-margin-top: 90px; }
+.rol h3 { color: var(--k); font-size: 1.75rem; font-stretch: 74%; margin-bottom: 8px; }
+.rol dl { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+.kar-js .rollen { display: none; }
+/* vrijspelen: korte uitleg met de stappen */
+.kar-vrij { padding-block: clamp(36px, 5vw, 64px) clamp(48px, 6vw, 88px); display: grid; gap: 12px; }
+.kar-vrij h2 { max-width: none; font-size: clamp(1.75rem, 3vw, 2.5rem); font-stretch: 72%; margin: 0; }
+.kar-vrij p { margin: 0; max-width: 62ch; color: #d7d2c7; }
+.kar-vrij__stappen { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 60rem; }
+.kar-vrij__stappen li { display: grid; gap: 2px; align-content: start; padding: 12px 14px; border: 1px solid var(--lijn); background: var(--rook); }
+.kar-vrij__stappen b { font-size: 1.125rem; color: #fff; }
+.kar-vrij__stappen span { color: #cfcabf; font-size: .9375rem; }
+@media (max-width: 760px) { .kar-vrij__stappen { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kar-vrij__stappen li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* slotteken (klein, vrijspelen): in het detailpaneel voor 'Vrij vanaf N punten'; in het telefoonraster in de hoek van de tegel, zonder achtergrond. De toegankelijke naam staat in .fig__naam. */
+.fig { position: relative; }
+.kslot { display: inline-block; width: 14px; height: 14px; flex: none; stroke: currentColor; fill: currentColor; stroke-width: 1.4; vertical-align: -2px; margin-right: 6px; }
+.kslot path { fill: none; }
+.fig .kslot { display: none; }
+@media (max-width: 700px) { .fig .kslot { display: block; position: absolute; z-index: 3; top: 4px; right: 4px; width: 12px; height: 12px; margin: 0; color: #e8e3d8; } }
+.podium { display: none; }
+.kar-js .podium { display: block; }
+
+@media (max-width: 860px) { .kar-kop { grid-template-columns: minmax(0, 1fr); } .kar-keus { grid-column: 1; grid-row: auto; margin-top: 12px; } }
+@media (max-width: 700px) {
+  html[data-kar-team=alliantie] #team-alliantie, html[data-kar-team=dominion] #team-dominion, html[data-kar-team=neutraal] #team-neutraal { display: flex; flex-direction: column; }
+  .team__kop { order: 0; }
+  .bal { order: 1; scroll-margin-top: 80px; position: relative; grid-template-columns: minmax(0, 1fr); align-items: end; padding: 16px var(--rand) 20px; gap: 10px 16px; }
+  .bal__portret { display: block; grid-column: 1 / -1; }
+  .bal__portret img { display: block; width: 100%; max-height: 13rem; object-fit: contain; object-position: 59% 100%; }
+  .bal__naam { font-size: clamp(2rem, 9vw, 2.6rem); margin-bottom: 8px; }
+  .bal dl { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .podium { order: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 14px var(--rand) 28px; --fw: 100%; }
+  .kar-js .podium { display: grid; }
+  .rij, .team--gelijk .rij--voor { display: contents; transform: none; margin: 0; }
+  .fig, .rij--achter .fig, .rij--voor .fig { --s: calc((100cqw - 2 * var(--rand) - 18px) / 4 * 1.62); width: auto; height: auto; aspect-ratio: 1 / 1.35; overflow: hidden; flex: none; margin: 0; transform: none; filter: brightness(.9); min-height: 44px; padding-bottom: 2px; }
+  .fig { display: flex; flex-direction: column; justify-content: flex-end; }
+  .fig__beeld { inset: 0 0 1.75rem 0; overflow: hidden; }
+  .fig__naam { position: static; width: auto; height: auto; clip-path: none; white-space: normal; text-align: center; font-size: .6875rem; line-height: 1.15; color: #cfcabf; display: block; padding: 3px 2px 0; hyphens: manual; overflow-wrap: anywhere; }
+  .fig.is-gekozen { transform: none; filter: none; outline: 2px solid var(--k); outline-offset: 0; background: color-mix(in oklab, var(--k) 16%, transparent); }
+  .rij--achter .fig:hover, .fig:hover { transform: none; }
+  .vloer { display: none; }
+}
+@media (min-width: 701px) { .team--n .podium { --fw: min(calc((min(100cqw, 1760px) - 2 * var(--rand)) / (var(--perrij) * .8)), 17rem, calc((100svh - 490px) / 2.3)); } }
